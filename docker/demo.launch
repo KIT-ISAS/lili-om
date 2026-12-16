@@ -1,0 +1,11 @@
+<!-- Headless copy of LiLi-OM/launch/run_fr_iosb.launch (same nodes and parameters, no RViz). -->
+<launch>
+    <arg name="config" default="config_fr_iosb.yaml" />
+    <param name="/use_sim_time" value="false" />
+    <rosparam file="$(find lili_om)/config/$(arg config)" />
+    <node pkg="tf" type="static_transform_publisher" name="lili_om" args="0 0 0 0 0 0 base_link lili_om 50" />
+    <node pkg="lili_om" type="FormatConvert" name="FormatConvert" output="screen" />
+    <node pkg="lili_om" type="Preprocessing" name="Preprocessing" output="screen" />
+    <node pkg="lili_om" type="LidarOdometry" name="LidarOdometry" output="screen" />
+    <node pkg="lili_om" type="BackendFusion" name="BackendFusion" output="screen" />
+</launch>
